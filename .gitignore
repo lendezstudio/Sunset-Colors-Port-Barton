@@ -1,0 +1,11 @@
+# Originals, stock sources and private notes stay on this computer
+assets/original/
+assets/stock/
+Assets from Clients/
+_private/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/

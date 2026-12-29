@@ -35,7 +35,7 @@ window.Booking = (() => {
     if (!(r.adults >= 1)) e.adults = "At least 1 adult, please.";
     if (!(r.children >= 0)) e.children = "Enter 0 if there are no children.";
     const room = S.rooms[r.room];
-    if (!room) e.room = "Please choose a room, or Not sure yet.";
+    if (!room) e.room = "Please choose a stay, or Not sure yet.";
     else if (room.maxGuests && r.adults + r.children > room.maxGuests) e.room = `The ${room.name} is for up to ${room.maxGuests} guests. Please choose another option.`;
     if (!r.tuktuk) e.tuktuk = "Please tell us if you need the free tuktuk transfer.";
     return e;
@@ -44,11 +44,11 @@ window.Booking = (() => {
   const rows = r => [
     ["Name", r.name], ["Email", r.email], ["WhatsApp", r.phone],
     ["Check-in", nice(r.checkin)], ["Check-out", nice(r.checkout)], ["Nights", String(nights(r))],
-    ["Room", S.rooms[r.room].name], ...(S.rooms[r.room].rate ? [["Rate", `₱${S.rooms[r.room].rate.toLocaleString("en-US")} per room, per night`]] : []), ["Adults", String(r.adults)], ["Children", String(r.children)],
+    ["Stay", S.rooms[r.room].name], ...(S.rooms[r.room].rate ? [["Rate", r.checkin >= S.rateFrom && r.checkout <= S.rateUntil ? `₱${S.rooms[r.room].rate.toLocaleString("en-US")} per room, per night` : "Please tell me the rate for these dates"]] : []), ["Adults", String(r.adults)], ["Children", String(r.children)],
     ["Free tuktuk transfer (Port Barton town and back)", r.tuktuk], ["Arrival time in Port Barton town", r.arrival ? clock(r.arrival) : "Not sure yet"],
     ...(r.message ? [["Message", r.message]] : [])
   ];
-  const message = r => `Hello ${S.name}, I would like to request a direct booking.\n\n${rows(r).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nPlease let me know if this is available. Thank you.`;
+  const message = r => `Hello ${S.name}, I would like to request a booking.\n\n${rows(r).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nPlease let me know if this is available. Thank you.`;
 
   function init(form) {
     const out = document.getElementById("summary"), f = form.elements, sync = linkDates(form);

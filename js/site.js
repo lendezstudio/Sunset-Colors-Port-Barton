@@ -1,6 +1,6 @@
-/* Page behaviour: links, menu, photo slider, tabs, map, gallery */
+/* Page behaviour: links, menu, clips, map, gallery */
 (() => {
-  const S = window.SITE;
+  const S = window.SITE, root = document.documentElement;
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -29,44 +29,31 @@
     if (drop.classList.contains("open")) { setDrop(false); dropBtn.focus(); }
     if (header.classList.contains("open")) { setMenu(false); btn.focus(); }
   });
-  matchMedia("(min-width:1101px)").addEventListener("change", () => setMenu(false));
+  matchMedia("(min-width:1241px)").addEventListener("change", () => setMenu(false));
 
-  /* Photo slider: other photos load after the first one */
-  $$(".slider").forEach(box => {
-    const slides = $$(".slide", box), dots = $$(".dots button:not(.hold)", box), hold = box.querySelector(".hold");
-    let i = 0, held = calm, timer, x0 = null;
-    const go = n => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle("on", k === i));
-      dots.forEach((d, k) => k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
+  /* Short silent clips: load near the screen, play only while in view */
+  const net = navigator.connection || {}, slow = net.saveData || /(^|-)[23]g$/.test(net.effectiveType || "");
+  $$(".clip").forEach(box => {
+    const v = box.querySelector("video"), b = box.querySelector(".vid-btn");
+    let wanted = !(calm || slow), visible = false;
+    const show = () => { b.classList.toggle("held", !wanted); b.setAttribute("aria-label", wanted ? "Pause video" : "Play video"); };
+    const run = () => {
+      if (!(wanted && visible)) return v.pause();
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => { if (visible && v.paused) { wanted = false; show(); } });
     };
-    const run = () => { clearInterval(timer); if (!held && !document.hidden) timer = setInterval(() => go(i + 1), 6000); };
-    const show = () => { hold.classList.toggle("held", held); hold.setAttribute("aria-label", held ? "Play photos" : "Pause photos"); };
-    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); run(); }));
-    hold.addEventListener("click", () => { held = !held; show(); run(); });
-    document.addEventListener("visibilitychange", run);
-    box.addEventListener("pointerdown", e => x0 = e.isPrimary ? e.clientX : null);
-    box.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) { go(i + (e.clientX < x0 ? 1 : -1)); run(); } x0 = null; });
-    box.addEventListener("pointercancel", () => x0 = null);
-    box.addEventListener("dragstart", e => e.preventDefault());
-    box.style.touchAction = "pan-y pinch-zoom";
-    const start = () => { box.classList.add("ready"); box.querySelector(".dots").hidden = false; show(); run(); };
-    document.readyState === "complete" ? start() : addEventListener("load", start);
+    v.muted = true;
+    b.addEventListener("click", () => { wanted = !wanted; show(); run(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: .1 }).observe(v);
+    show();
   });
 
-  /* Tabs: without JavaScript every part is simply listed */
-  $$(".tabs").forEach(box => {
-    const panels = $$(".tab", box), list = document.createElement("div");
-    list.className = "tablist"; list.setAttribute("role", "tablist"); list.setAttribute("aria-label", "Before you book");
-    const tabs = panels.map(p => {
-      const b = document.createElement("button"); b.type = "button"; b.id = p.id + "-t"; b.textContent = p.querySelector("h3").textContent;
-      b.setAttribute("role", "tab"); b.setAttribute("aria-controls", p.id); p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); list.append(b); return b;
-    });
-    const pick = n => { panels.forEach((p, k) => p.hidden = k !== n); tabs.forEach((b, k) => { b.setAttribute("aria-selected", k === n); b.tabIndex = k === n ? 0 : -1; }); };
-    tabs.forEach((b, k) => b.addEventListener("click", () => pick(k)));
-    list.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = (tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length; pick(n); tabs[n].focus(); });
-    box.prepend(list); box.classList.add("ready"); pick(0);
-  });
+  /* Gentle reveals */
+  if (!calm) {
+    root.classList.add("motion");
+    const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+    $$(".half-txt > *, .intro .wrap > *, .st-card, .st-top > div, .st-line figure, .st-pics figure, .grid3 figure").forEach(e => { e.classList.add("rv"); rv.observe(e); });
+  }
 
   /* Google Map: loads near the screen; the cover keeps it from trapping scroll */
   $$(".mapbox").forEach(box => {

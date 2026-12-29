@@ -168,10 +168,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}.radios{display:flex;flex-wrap:
 /* Footer */
 .footer{background:var(--navy);color:#dfe6ea;padding-top:clamp(3.5rem,5vw,5.5rem)}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr;gap:2.5rem clamp(1.5rem,4vw,4rem)}
-.foot-id .brand{margin-bottom:1.5rem;font-size:1.7rem}.foot-id .brand img{width:84px;height:84px}
+.foot-id .brand{margin-bottom:1.5rem;font-size:1.7rem}
 .foot h2{font:600 1.3rem/1.3 var(--sans);text-transform:none;margin-bottom:.6rem}.foot address{font-style:normal;margin-bottom:.4rem}
 .foot ul{list-style:none;margin:0;padding:0}.foot li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:none;overflow-wrap:anywhere}.foot li a:hover{text-decoration:underline}
-.footer a{color:inherit}.footer .brand,.foot h2{color:#fff}.footer .brand img{border-radius:50%}
+.footer a{color:inherit}.footer .brand,.foot h2{color:#fff}
 .foot address,.foot li a{gap:.8rem}.foot address{display:flex}.foot svg{flex:none}.foot address svg{margin-top:.25em}
 .foot li .fb{width:48px;height:48px;justify-content:center;margin-top:.6rem;border-radius:50%;background:#fff;color:var(--navy);transition:background .2s,color .2s}.foot li .fb:hover{background:#a34a0c;color:#fff}
 .foot-end{border-top:1px solid rgb(255 255 255/.18)}.footer :focus-visible{outline-color:#fff}

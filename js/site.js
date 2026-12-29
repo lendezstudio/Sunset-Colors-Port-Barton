@@ -52,7 +52,7 @@
   if (!calm) {
     root.classList.add("motion");
     const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".half-txt > *, .intro .wrap > *, .st-card, .st-top > div, .st-line figure, .st-pics figure, .grid3 figure").forEach(e => { e.classList.add("rv"); rv.observe(e); });
+    $$(".half-txt > *, .how li, .cards article, .intro .wrap > *, .st-txt, .st-thumbs figure, .grid3 figure").forEach(e => { e.classList.add("rv"); rv.observe(e); });
   }
 
   /* Google Map: loads near the screen; the cover keeps it from trapping scroll */

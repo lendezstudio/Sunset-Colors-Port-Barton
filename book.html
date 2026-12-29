@@ -22,27 +22,25 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/images/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/hedvig-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
-<body data-tone="dusk">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <div class="bar">
-    <a class="brand" href="index.html"><img src="assets/images/logo-320.webp" width="50" height="50" alt="">Sunset Colors</a>
+    <a class="brand" href="index.html"><img src="assets/images/logo-320.webp" width="62" height="62" alt=""><span>Sunset Colors<small>Port Barton</small></span></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="cottages.html">Cottages</a><a href="restaurant.html">Restaurant</a><a href="experiences.html">Experiences</a><a href="getting-here.html">Getting Here</a><a href="gallery.html">Gallery</a><a class="btn btn-main" href="book.html">Book Direct</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><ul><li class="has-drop"><a href="cottages.html">Rooms</a><button type="button" class="drop-btn" aria-expanded="false" aria-controls="rooms-menu"><span class="vh">Show rooms</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="drop" id="rooms-menu"><li><a href="cottages.html#beach">Beach Bungalow<small>For 2 guests</small></a></li><li><a href="cottages.html#quad">Quadruple Room with Sea View<small>For 4 guests</small></a></li><li><a href="cottages.html#superior">Superior Bungalow with Sea View<small>For 4 guests</small></a></li></ul></li><li><a href="restaurant.html">Restaurant</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="getting-here.html">Getting Here</a></li><li><a href="gallery.html">Gallery</a></li></ul><a class="btn btn-main" href="book.html">Book Direct</a></nav>
   </div>
 </header>
 <main id="main">
 
-<section class="page-top" data-tone="dusk" style="padding-bottom:var(--gap)">
-  <div class="wrap">
-    <h1>Book your stay.</h1><p class="lead" style="margin-top:1.5rem">There are two ways to book. Send your request to us here, or use our Booking.com page.</p>
-    <div class="two-ways">
-      <div class="way-direct">
-        <h2 style="font-size:clamp(2rem,3.6vw,3rem)">Book direct</h2>
+<section class="intro"><div class="wrap"><h1>Book your stay</h1><p class="sub">Two ways to book</p><p>Send your request to us here, or use our Booking.com page.</p></div></section>
+<section class="narrow wide-n"><div class="boxed">
+        <h2>Book direct</h2>
         <p class="note">This is a request, not a confirmed booking. We'll reply to confirm availability and payment.</p>
         <noscript><p class="note">To book, message us on <a href="https://api.whatsapp.com/send?phone=639683003651">WhatsApp +63 968 300 3651</a> or email <a href="mailto:sunsetcolors2022@gmail.com">sunsetcolors2022@gmail.com</a> with your dates, room and number of guests.</p></noscript>
         <form id="request" class="fields" novalidate hidden>
@@ -52,8 +50,8 @@
           <div class="f "><label for="checkin">Check-in</label><input type="date" id="checkin" name="checkin" aria-describedby="e-checkin" required><span class="err" id="e-checkin"></span></div>
           <div class="f "><label for="checkout">Check-out</label><input type="date" id="checkout" name="checkout" aria-describedby="h-checkout e-checkout" required><span class="hint" id="h-checkout">By 12 noon</span><span class="err" id="e-checkout"></span></div>
           <div class="f full"><label for="room">Room</label><select id="room" name="room" required aria-describedby="h-room e-room"><option value="">Choose a room</option><option value="beach">Beach Bungalow, for 2: ₱5,500 per night</option><option value="quad">Quadruple Room with Sea View, for 4: ₱6,000 per night</option><option value="superior">Superior Bungalow with Sea View, for 4: ₱7,500 per night</option><option value="several">More than one room</option><option value="unsure">Not sure yet</option></select><span class="hint" id="h-room">Rates are per room, per night.</span><span class="err" id="e-room"></span></div>
-          <div class="f half"><label for="adults">Adults</label><input type="number" id="adults" name="adults" aria-describedby="e-adults" min="1" max="30" value="2" inputmode="numeric" required><span class="err" id="e-adults"></span></div>
-          <div class="f half"><label for="children">Children</label><input type="number" id="children" name="children" aria-describedby="e-children" min="0" max="20" value="0" inputmode="numeric" required><span class="err" id="e-children"></span></div>
+          <div class="f half-w"><label for="adults">Adults</label><input type="number" id="adults" name="adults" aria-describedby="e-adults" min="1" max="30" value="2" inputmode="numeric" required><span class="err" id="e-adults"></span></div>
+          <div class="f half-w"><label for="children">Children</label><input type="number" id="children" name="children" aria-describedby="e-children" min="0" max="20" value="0" inputmode="numeric" required><span class="err" id="e-children"></span></div>
           <fieldset class="f full"><legend>Do you need the free tuktuk transfer?</legend><span class="hint" id="h-tuktuk">Free round-trip tuktuk transfer between Port Barton town and Sunset Colors for check-in and check-out.</span><div class="radios"><label><input type="radio" name="tuktuk" value="Yes" aria-describedby="h-tuktuk e-tuktuk">Yes</label><label><input type="radio" name="tuktuk" value="No" aria-describedby="h-tuktuk e-tuktuk">No</label><label><input type="radio" name="tuktuk" value="Not sure yet" aria-describedby="h-tuktuk e-tuktuk">Not sure yet</label></div><span class="err" id="e-tuktuk"></span></fieldset>
           <div class="f full"><label for="arrival">Arrival time in Port Barton town (optional)</label><input type="time" id="arrival" name="arrival" aria-describedby="h-arrival e-arrival" ><span class="hint" id="h-arrival">We use this to plan your tuktuk pick-up.</span><span class="err" id="e-arrival"></span></div>
           <div class="f full"><label for="message">Message (optional)</label><textarea id="message" name="message" maxlength="600" aria-describedby="e-message"></textarea><span class="err" id="e-message"></span></div>
@@ -64,43 +62,36 @@
           <p class="soft">Your message opens ready to send. Nothing is sent until you press send.</p>
           <div class="btns"><a class="btn btn-main" data-send="wa" href="https://api.whatsapp.com/send?phone=639683003651" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-line" data-send="mail" href="mailto:sunsetcolors2022@gmail.com">Send by Email</a><button type="button" class="btn btn-line" data-edit>Change Details</button></div>
         </div>
-      </div>
-      <div>
-        <div class="way-other"><h2 style="font-size:clamp(2rem,3.6vw,3rem)">Book on Booking.com</h2><p style="margin-top:1rem" class="soft">Prefer to book through your Booking.com account? You can find us there too.</p><div class="btns"><a class="btn btn-line" data-link="bookingcom" href="https://www.booking.com/hotel/ph/sunset-colors.html" target="_blank" rel="noopener">View on Booking.com<span class="vh"> (opens in a new tab)</span></a></div></div>
-        <figure class="ph book-ph rv"><picture><source type="image/webp" srcset="assets/images/bar-dusk-720.webp 720w, assets/images/bar-dusk-1200.webp 1200w, assets/images/bar-dusk-1500.webp 1500w" sizes="(max-width:767px) 100vw, 40vw"><img src="assets/images/bar-dusk-1500.jpg" srcset="assets/images/bar-dusk-720.jpg 720w, assets/images/bar-dusk-1200.jpg 1200w, assets/images/bar-dusk-1500.jpg 1500w" sizes="(max-width:767px) 100vw, 40vw" width="1500" height="1223" alt="The beach bar at dusk with a pink sea behind it" loading="lazy" decoding="async"></picture></figure>
-      </div>
-    </div>
-  </div>
+</div>
+<div class="boxed plain-box"><h2>Book on Booking.com</h2><p>Prefer to book through your Booking.com account? You can find us there too.</p><div class="btns"><a class="btn btn-line" data-link="bookingcom" href="https://www.booking.com/hotel/ph/sunset-colors.html" target="_blank" rel="noopener">View on Booking.com<span class="vh"> (opens in a new tab)</span></a></div></div></section>
+<div class="halves">
+<section class="half">
+  <div class="half-txt"><h2>Booking direct</h2><ol class="steps"><li>Send your dates and details.</li><li>We check the room and reply to you.</li><li>We confirm availability and payment with you.</li><li>We arrange your tuktuk pick-up time together.</li></ol></div>
+  <figure class="half-ph"><picture><source type="image/webp" srcset="assets/images/bar-dusk-720.webp 720w, assets/images/bar-dusk-1200.webp 1200w, assets/images/bar-dusk-1500.webp 1500w" sizes="(max-width:900px) 100vw, 50vw"><img src="assets/images/bar-dusk-1500.jpg" srcset="assets/images/bar-dusk-720.jpg 720w, assets/images/bar-dusk-1200.jpg 1200w, assets/images/bar-dusk-1500.jpg 1500w" sizes="(max-width:900px) 100vw, 50vw" width="1500" height="1223" alt="The beach bar at dusk with a pink sea behind it" loading="lazy" decoding="async"></picture></figure>
 </section>
-<section class="sec" data-tone="night">
-  <div class="wrap"><h2 class="rv" style="max-width:11em">How each one works.</h2>
-    <div class="split" style="align-items:start;margin-top:clamp(2.5rem,5vw,4.5rem)">
-      <div class="rv"><h3>Direct with us</h3><ol class="steps"><li>Send your dates and details.</li><li>We check the room and reply to you.</li><li>We confirm availability and payment with you.</li><li>We arrange your tuktuk pick-up time together.</li></ol></div>
-      <div class="rv"><h3>Through Booking.com</h3><ol class="steps"><li>Choose your dates on our Booking.com page.</li><li>Book there and get your confirmation from Booking.com.</li><li>Message us to arrange your free tuktuk transfer.</li></ol></div>
-    </div>
-    <p class="note rv">Check-out is at 12 noon. We cannot host pets.</p>
-  </div>
+<section class="half">
+  <div class="half-txt"><h2>Through Booking.com</h2><ol class="steps"><li>Choose your dates on our Booking.com page.</li><li>Book there and get your confirmation from Booking.com.</li><li>Message us to arrange your free tuktuk transfer.</li></ol><p>Check-out is at 12 noon. We cannot host pets.</p></div>
+  <figure class="half-ph"><picture><source type="image/webp" srcset="assets/images/tables-aerial-720.webp 720w, assets/images/tables-aerial-1200.webp 1200w, assets/images/tables-aerial-1500.webp 1500w" sizes="(max-width:900px) 100vw, 50vw"><img src="assets/images/tables-aerial-1500.jpg" srcset="assets/images/tables-aerial-720.jpg 720w, assets/images/tables-aerial-1200.jpg 1200w, assets/images/tables-aerial-1500.jpg 1500w" sizes="(max-width:900px) 100vw, 50vw" width="1500" height="1050" alt="Red tables in a line along the beach, seen from above" loading="lazy" decoding="async"></picture></figure>
 </section>
+</div>
 
 </main>
 <footer class="footer">
-  <div class="wrap">
-    <div class="foot">
-      <div><p class="name">Sunset Colors</p><p>Beachfront cottages and restaurant<br>Nao-Nao Beach, Port Barton<br>San Vicente, Palawan 5309</p></div>
-      <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="cottages.html">Cottages</a></li><li><a href="restaurant.html">Restaurant</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="getting-here.html">Getting Here</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="book.html">Book</a></li></ul></nav>
-      <ul>
-        <li><a data-wa="" href="https://api.whatsapp.com/send?phone=639683003651">WhatsApp +63 968 300 3651</a></li>
-        <li><a data-mail href="mailto:sunsetcolors2022@gmail.com">sunsetcolors2022@gmail.com</a></li>
-        <li><a data-link="facebook" href="https://www.facebook.com/SunsetColorsPortBarton/" target="_blank" rel="noopener">Facebook<span class="vh"> (opens in a new tab)</span></a></li>
-        <li><a data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4" target="_blank" rel="noopener">Get Directions<span class="vh"> (opens in a new tab)</span></a></li>
-      </ul>
-    </div>
-    <div class="foot-end"><span>Sunset Colors, Port Barton</span><a href="https://lendezstudio.com" target="_blank" rel="noopener">Designed by Lendez Studio</a></div>
+  <div class="wrap foot">
+    <p>Sunset Colors is a small group of beachfront cottages with a restaurant on the sand, at Nao-Nao Beach in Port Barton, Palawan.</p>
+    <nav aria-label="Rooms"><h2>Rooms</h2><ul><li><a href="cottages.html#beach">Beach Bungalow</a></li><li><a href="cottages.html#quad">Quadruple Room</a></li><li><a href="cottages.html#superior">Superior Bungalow</a></li></ul></nav>
+    <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="restaurant.html">Restaurant</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="getting-here.html">Getting Here</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="book.html">Book Direct</a></li></ul></nav>
+    <div><h2>Contact</h2><address>Nao-Nao Beach, Port Barton<br>San Vicente, Palawan 5309</address><ul>
+      <li><a data-wa="" href="https://api.whatsapp.com/send?phone=639683003651">WhatsApp +63 968 300 3651</a></li>
+      <li><a data-mail href="mailto:sunsetcolors2022@gmail.com">sunsetcolors2022@gmail.com</a></li>
+      <li><a data-link="facebook" href="https://www.facebook.com/SunsetColorsPortBarton/" target="_blank" rel="noopener">Facebook<span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4" target="_blank" rel="noopener">Get Directions<span class="vh"> (opens in a new tab)</span></a></li></ul></div>
   </div>
+  <div class="wrap foot-end"><span>Sunset Colors, Port Barton</span><a href="https://lendezstudio.com" target="_blank" rel="noopener">Designed by Lendez Studio</a></div>
 </footer>
 <div class="dock"><a class="btn btn-main" href="book.html">Book Direct</a><a class="btn btn-line" data-wa="Hello Sunset Colors, I have a question about staying with you." href="https://api.whatsapp.com/send?phone=639683003651">WhatsApp</a></div>
-<script src="js/site-config.js" defer></script>
-<script src="js/booking.js" defer></script>
-<script src="js/site.js" defer></script>
+<script src="js/site-config.js?v=2" defer></script>
+<script src="js/booking.js?v=2" defer></script>
+<script src="js/site.js?v=2" defer></script>
 </body>
 </html>

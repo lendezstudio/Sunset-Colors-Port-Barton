@@ -1,9 +1,8 @@
-/* Page behaviour: links, menu, colour shift, video, map, gallery */
+/* Page behaviour: links, menu, photo slider, tabs, map, gallery */
 (() => {
-  const S = window.SITE, root = document.documentElement;
+  const S = window.SITE;
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!calm) root.classList.add("motion");
 
   /* Links from site-config.js */
   const wa = t => S.whatsappLink + S.whatsapp + (t ? "&text=" + encodeURIComponent(t) : "");
@@ -11,74 +10,63 @@
   $$("[data-link]").forEach(a => a.href = S[a.dataset.link]);
   $$("[data-mail]").forEach(a => a.href = "mailto:" + S.email);
 
-  /* Header and phone menu */
+  /* Header menus */
   const header = document.querySelector(".header"), btn = document.querySelector(".menu-btn");
-  const hero = document.querySelector("[data-hero]");
-  const overMedia = [hero, document.querySelector(".sky")].filter(Boolean);
-  const onScroll = () => header.classList.toggle("over", overMedia.some(e => { const r = e.getBoundingClientRect(); return r.top < 10 && r.bottom > (e === hero ? 90 : innerHeight * .9); }));
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const drop = document.querySelector(".has-drop"), dropBtn = document.querySelector(".drop-btn");
+  const setDrop = open => { drop.classList.toggle("open", open); dropBtn.setAttribute("aria-expanded", open); };
+  dropBtn.addEventListener("click", () => setDrop(!drop.classList.contains("open")));
+  document.addEventListener("click", e => { if (!drop.contains(e.target)) setDrop(false); });
+  drop.addEventListener("focusout", e => { if (!drop.contains(e.relatedTarget)) setDrop(false); });
   const setMenu = open => {
     header.classList.toggle("open", open); btn.setAttribute("aria-expanded", open);
     btn.textContent = open ? "Close" : "Menu"; document.body.style.overflow = open ? "hidden" : "";
     $$("main, .footer, .dock").forEach(e => e.inert = open);
   };
   btn.addEventListener("click", () => setMenu(!header.classList.contains("open")));
-  addEventListener("keydown", e => { if (e.key === "Escape" && header.classList.contains("open")) { setMenu(false); btn.focus(); } });
-  matchMedia("(min-width:1024px)").addEventListener("change", () => setMenu(false));
+  $$(".nav a").forEach(a => a.addEventListener("click", () => { setMenu(false); setDrop(false); }));
+  addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (drop.classList.contains("open")) { setDrop(false); dropBtn.focus(); }
+    if (header.classList.contains("open")) { setMenu(false); btn.focus(); }
+  });
+  matchMedia("(min-width:1101px)").addEventListener("change", () => setMenu(false));
 
-  /* The day moves on: page colour follows the section in the middle of the screen */
-  const toned = $$("main [data-tone]");
-  const setTone = () => {
-    let now = toned[0]; for (const s of toned) if (s.getBoundingClientRect().top <= innerHeight * .5) now = s;
-    if (now && !now.classList.contains("live")) document.body.dataset.tone = now.dataset.tone;
-  };
-  let toneQueued = false;
-  addEventListener("scroll", () => { if (!toneQueued) { toneQueued = true; requestAnimationFrame(() => { toneQueued = false; setTone(); }); } }, { passive: true });
-  setTone();
-
-  /* Reveals */
-  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".rv").forEach(e => rv.observe(e));
-
-  /* Video: poster first, one file for phones and one for wide screens */
-  const net = navigator.connection || {}, slow = net.saveData || /(^|-)[23]g$/.test(net.effectiveType || "");
-  $$("video[data-src]").forEach(v => {
-    const b = v.closest("section").querySelector(".vid-btn");
-    let wanted = !(calm || slow), visible = false;
-    const show = () => { b.classList.toggle("paused", !wanted); b.setAttribute("aria-label", wanted ? "Pause background video" : "Play background video"); };
-    const run = () => {
-      if (wanted && visible) {
-        if (!v.src) v.src = matchMedia("(max-width:767px) and (orientation:portrait)").matches ? v.dataset.srcPhone : v.dataset.src;
-        v.play().catch(() => { if (visible && v.paused) { wanted = false; show(); } });
-      } else v.pause();
+  /* Photo slider: other photos load after the first one */
+  $$(".slider").forEach(box => {
+    const slides = $$(".slide", box), dots = $$(".dots button:not(.hold)", box), hold = box.querySelector(".hold");
+    let i = 0, held = calm, timer, x0 = null;
+    const go = n => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle("on", k === i));
+      dots.forEach((d, k) => k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
     };
-    v.muted = true;
-    v.addEventListener("playing", () => v.classList.add("on"));
-    v.addEventListener("error", () => { v.classList.remove("on"); b.hidden = true; });
-    b.addEventListener("click", () => { wanted = !wanted; show(); run(); });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: .08 }).observe(v);
-    show();
+    const run = () => { clearInterval(timer); if (!held && !document.hidden) timer = setInterval(() => go(i + 1), 6000); };
+    const show = () => { hold.classList.toggle("held", held); hold.setAttribute("aria-label", held ? "Play photos" : "Pause photos"); };
+    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); run(); }));
+    hold.addEventListener("click", () => { held = !held; show(); run(); });
+    document.addEventListener("visibilitychange", run);
+    box.addEventListener("pointerdown", e => x0 = e.isPrimary ? e.clientX : null);
+    box.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) { go(i + (e.clientX < x0 ? 1 : -1)); run(); } x0 = null; });
+    box.addEventListener("pointercancel", () => x0 = null);
+    box.addEventListener("dragstart", e => e.preventDefault());
+    box.style.touchAction = "pan-y pinch-zoom";
+    const start = () => { box.classList.add("ready"); box.querySelector(".dots").hidden = false; show(); run(); };
+    document.readyState === "complete" ? start() : addEventListener("load", start);
   });
 
-  /* Pinned sky: day, golden hour, last light, dark */
-  const sky = document.querySelector(".sky");
-  if (sky && !calm) {
-    sky.classList.add("live");
-    const layers = [...$$("picture", sky), sky.querySelector(".night")], lines = $$(".sky-lines p", sky);
-    const fade = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
-    let queued = false;
-    const draw = () => {
-      queued = false;
-      const r = sky.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-      if (r.top <= innerHeight * .5 && r.bottom > innerHeight * .5) document.body.dataset.tone = p < .55 ? "gold" : "dusk";
-      layers[1].style.opacity = fade(p, .18, .42); layers[2].style.opacity = fade(p, .45, .68); layers[3].style.opacity = fade(p, .78, 1) * .8;
-      lines[0].style.opacity = 1 - fade(p, .18, .28);
-      lines[1].style.opacity = Math.min(fade(p, .33, .42), 1 - fade(p, .54, .62));
-      lines[2].style.opacity = fade(p, .68, .8);
-    };
-    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener("resize", draw); draw();
-  }
+  /* Tabs: without JavaScript every part is simply listed */
+  $$(".tabs").forEach(box => {
+    const panels = $$(".tab", box), list = document.createElement("div");
+    list.className = "tablist"; list.setAttribute("role", "tablist"); list.setAttribute("aria-label", "Before you book");
+    const tabs = panels.map(p => {
+      const b = document.createElement("button"); b.type = "button"; b.id = p.id + "-t"; b.textContent = p.querySelector("h3").textContent;
+      b.setAttribute("role", "tab"); b.setAttribute("aria-controls", p.id); p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id); list.append(b); return b;
+    });
+    const pick = n => { panels.forEach((p, k) => p.hidden = k !== n); tabs.forEach((b, k) => { b.setAttribute("aria-selected", k === n); b.tabIndex = k === n ? 0 : -1; }); };
+    tabs.forEach((b, k) => b.addEventListener("click", () => pick(k)));
+    list.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = (tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length; pick(n); tabs[n].focus(); });
+    box.prepend(list); box.classList.add("ready"); pick(0);
+  });
 
   /* Google Map: loads near the screen; the cover keeps it from trapping scroll */
   $$(".mapbox").forEach(box => {

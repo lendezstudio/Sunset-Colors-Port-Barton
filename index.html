@@ -22,138 +22,75 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/images/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/hedvig-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" href="assets/images/poster-hero-sea.webp" media="(min-width:768px), (orientation:landscape)">
-<link rel="preload" as="image" type="image/webp" href="assets/images/poster-hero-sea-phone.webp" media="(max-width:767px) and (orientation:portrait)">
+<link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Sunset Colors", "url": "https://lendezstudio.github.io/Sunset-Colors-Port-Barton/", "description": "Beachfront cottages and a beach restaurant on Nao-Nao Beach, Port Barton, Palawan.", "image": "https://lendezstudio.github.io/Sunset-Colors-Port-Barton/assets/images/social-preview.jpg", "telephone": "+639683003651", "email": "sunsetcolors2022@gmail.com", "checkoutTime": "12:00", "petsAllowed": false, "priceRange": "\u20b15,500 to \u20b17,500 per room, per night", "address": {"@type": "PostalAddress", "streetAddress": "Nao-Nao Beach, Port Barton", "addressLocality": "San Vicente", "addressRegion": "Palawan", "postalCode": "5309", "addressCountry": "PH"}, "geo": {"@type": "GeoCoordinates", "latitude": 10.4524265, "longitude": 119.19312}, "sameAs": ["https://www.facebook.com/SunsetColorsPortBarton/"]}</script>
 </head>
-<body data-tone="day">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="header over">
+<header class="header">
   <div class="bar">
-    <a class="brand" href="index.html"><img src="assets/images/logo-320.webp" width="50" height="50" alt="">Sunset Colors</a>
+    <a class="brand" href="index.html"><img src="assets/images/logo-320.webp" width="62" height="62" alt=""><span>Sunset Colors<small>Port Barton</small></span></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="cottages.html">Cottages</a><a href="restaurant.html">Restaurant</a><a href="experiences.html">Experiences</a><a href="getting-here.html">Getting Here</a><a href="gallery.html">Gallery</a><a class="btn btn-main" href="book.html">Book Direct</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><ul><li class="has-drop"><a href="cottages.html">Rooms</a><button type="button" class="drop-btn" aria-expanded="false" aria-controls="rooms-menu"><span class="vh">Show rooms</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="drop" id="rooms-menu"><li><a href="cottages.html#beach">Beach Bungalow<small>For 2 guests</small></a></li><li><a href="cottages.html#quad">Quadruple Room with Sea View<small>For 4 guests</small></a></li><li><a href="cottages.html#superior">Superior Bungalow with Sea View<small>For 4 guests</small></a></li></ul></li><li><a href="restaurant.html">Restaurant</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="getting-here.html">Getting Here</a></li><li><a href="gallery.html">Gallery</a></li></ul><a class="btn btn-main" href="book.html">Book Direct</a></nav>
   </div>
 </header>
 <main id="main">
 
-<section class="hero over shade" data-hero data-tone="day">
-    <div class="media" aria-hidden="true">
-      <picture><source media="(max-width:767px) and (orientation:portrait)" type="image/webp" srcset="assets/images/poster-hero-sea-phone.webp" width="720" height="1280"><source media="(max-width:767px) and (orientation:portrait)" srcset="assets/images/poster-hero-sea-phone.jpg" width="720" height="1280"><source type="image/webp" srcset="assets/images/poster-hero-sea.webp"><img src="assets/images/poster-hero-sea.jpg" width="1920" height="1080" alt="" fetchpriority="high"></picture>
-      <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/hero-sea.mp4" data-src-phone="assets/video/hero-sea-phone.mp4"></video>
-    </div>
-    <button type="button" class="vid-btn" aria-label="Pause background video"><svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15l12-7.5z"/></svg></button>
-  <div class="wrap hero-in">
-    <h1>Stay where the day ends slowly.</h1>
-    <p class="lead">Beachfront cottages and a restaurant on the sand at <span class="nb">Nao-Nao Beach,</span> Port Barton.</p>
-    <div class="btns"><a class="btn btn-main" href="book.html">Book Direct</a><a class="btn btn-line" href="cottages.html">See the Cottages</a></div>
-  </div>
+<section class="slider" aria-roledescription="carousel" aria-label="Photos of Nao-Nao Beach">
+  <div class="slide on"><picture><source type="image/webp" srcset="assets/images/beach-day-720.webp 720w, assets/images/beach-day-1200.webp 1200w, assets/images/beach-day-2000.webp 2000w" sizes="100vw"><img src="assets/images/beach-day-2000.jpg" srcset="assets/images/beach-day-720.jpg 720w, assets/images/beach-day-1200.jpg 1200w, assets/images/beach-day-2000.jpg 2000w" sizes="100vw" width="2000" height="1548" alt="Nao-Nao Beach by day, with orange beanbags on pale sand and islands on the horizon" fetchpriority="high" decoding="async"></picture></div>
+  <div class="slide"><picture><source type="image/webp" srcset="assets/images/clear-water-720.webp 720w, assets/images/clear-water-1200.webp 1200w, assets/images/clear-water-2000.webp 2000w" sizes="100vw"><img src="assets/images/clear-water-2000.jpg" srcset="assets/images/clear-water-720.jpg 720w, assets/images/clear-water-1200.jpg 1200w, assets/images/clear-water-2000.jpg 2000w" sizes="100vw" width="2000" height="1500" alt="The beach in clear daylight, with palms and calm water" loading="lazy" decoding="async"></picture></div>
+  <div class="slide"><picture><source type="image/webp" srcset="assets/images/sunset-sky-720.webp 720w, assets/images/sunset-sky-1200.webp 1200w, assets/images/sunset-sky-2000.webp 2000w" sizes="100vw"><img src="assets/images/sunset-sky-2000.jpg" srcset="assets/images/sunset-sky-720.jpg 720w, assets/images/sunset-sky-1200.jpg 1200w, assets/images/sunset-sky-2000.jpg 2000w" sizes="100vw" width="2000" height="1473" alt="A gold and violet sunset over the sea and the islands" loading="lazy" decoding="async"></picture></div>
+  <div class="dots" hidden><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button><button type="button" class="hold" aria-label="Pause photos"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 2h3.5v14H4zM10.500 2H14v14h-3.500z"/><path class="i-play" d="M5 1.500v15l11-7.500z"/></svg></button></div>
 </section>
-
-<section class="welcome" data-tone="day">
-  <figure class="ph "><picture><source type="image/webp" srcset="assets/images/beach-day-720.webp 720w, assets/images/beach-day-1200.webp 1200w, assets/images/beach-day-2000.webp 2000w" sizes="95vw"><img src="assets/images/beach-day-2000.jpg" srcset="assets/images/beach-day-720.jpg 720w, assets/images/beach-day-1200.jpg 1200w, assets/images/beach-day-2000.jpg 2000w" sizes="95vw" width="2000" height="1548" alt="Nao-Nao Beach by day, with orange beanbags on pale sand and islands on the horizon" fetchpriority="high" decoding="async"></picture></figure>
-  <div class="wrap welcome-text">
-    <h2 class="rv">A quiet beach, away from town.</h2>
-    <div class="rv"><p class="lead">Nao-Nao Beach faces the islands of Port Barton's marine park. The days here are slow and simple.</p><p class="soft">You sleep near the water, eat with your feet in the sand, and watch the sky change every evening.</p></div>
-  </div>
+<section class="intro"><div class="wrap"><h1>Beach cottages in Port Barton</h1><p class="sub">Stay where the day ends slowly</p><p>Sunset Colors is a small beachfront stay on Nao-Nao Beach, facing the islands of Port Barton. You sleep near the water, eat with your feet in the sand, and watch the sky change every evening.</p><p>We bring you from Port Barton town by tuktuk. The round trip is free for check-in and check-out.</p></div></section>
+<section class="wrap"><form id="quick" class="search" action="book.html" method="get" aria-label="Choose your dates">
+  <div class="f"><label for="q-in">Check-in</label><input type="date" id="q-in" name="checkin"></div>
+  <div class="f"><label for="q-out">Check-out</label><input type="date" id="q-out" name="checkout"></div>
+  <div class="f"><label for="q-room">Room</label><select id="q-room" name="room"><option value="">Choose a room</option><option value="beach">Beach Bungalow</option><option value="quad">Quadruple Room with Sea View</option><option value="superior">Superior Bungalow with Sea View</option></select></div>
+  <div class="f"><label for="q-ad">Adults</label><select id="q-ad" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+  <button class="btn btn-main" type="submit">Book Direct</button>
+</form></section>
+<div class="halves">
+<section class="half">
+  <div class="half-txt"><h2>Our rooms</h2><p>Wooden cottages with thatched roofs and woven walls, under the coconut trees. Each room has a private bathroom, a fan, and a balcony or terrace.</p><p>Choose the Beach Bungalow for 2, or the Quadruple Room or Superior Bungalow with Sea View for 4. Rates start at ₱5,500 per room, per night.</p><div class="btns"><a class="btn btn-line" href="cottages.html">See the Rooms</a></div></div>
+  <figure class="half-ph"><picture><source type="image/webp" srcset="assets/images/cottages-palms-720.webp 720w, assets/images/cottages-palms-1200.webp 1200w, assets/images/cottages-palms-1600.webp 1600w" sizes="(max-width:900px) 100vw, 50vw"><img src="assets/images/cottages-palms-1600.jpg" srcset="assets/images/cottages-palms-720.jpg 720w, assets/images/cottages-palms-1200.jpg 1200w, assets/images/cottages-palms-1600.jpg 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1996" alt="Two thatched cottages under tall coconut trees" loading="lazy" decoding="async" style="object-position:50% 80%"></picture></figure>
 </section>
-
-<section class="sec" data-tone="day">
-  <div class="wrap duo">
-    <figure class="ph a rv"><picture><source type="image/webp" srcset="assets/images/cottages-palms-720.webp 720w, assets/images/cottages-palms-1200.webp 1200w, assets/images/cottages-palms-1600.webp 1600w" sizes="(max-width:767px) 92vw, 50vw"><img src="assets/images/cottages-palms-1600.jpg" srcset="assets/images/cottages-palms-720.jpg 720w, assets/images/cottages-palms-1200.jpg 1200w, assets/images/cottages-palms-1600.jpg 1600w" sizes="(max-width:767px) 92vw, 50vw" width="1600" height="1996" alt="Two thatched cottages under tall coconut trees" loading="lazy" decoding="async"></picture></figure>
-    <div class="txt rv"><h2>Wooden cottages under the coconut trees.</h2><p>Thatched roofs, woven walls, and a balcony or terrace of your own. Each room has a private bathroom and a fan.</p><p class="soft">Rooms for 2 or 4 guests, from ₱5,500 per room, per night.</p><div class="btns"><a class="btn btn-line" href="cottages.html">See the Cottages</a></div></div>
-    <figure class="ph b rv"><picture><source type="image/webp" srcset="assets/images/cottages-garden-720.webp 720w, assets/images/cottages-garden-1200.webp 1200w, assets/images/cottages-garden-1500.webp 1500w" sizes="(max-width:767px) 85vw, 58vw"><img src="assets/images/cottages-garden-1500.jpg" srcset="assets/images/cottages-garden-720.jpg 720w, assets/images/cottages-garden-1200.jpg 1200w, assets/images/cottages-garden-1500.jpg 1500w" sizes="(max-width:767px) 85vw, 58vw" width="1500" height="1000" alt="Cottages with wooden porches around a green garden" loading="lazy" decoding="async"></picture></figure>
-  </div>
+<section class="half">
+  <div class="half-txt"><h2>Our restaurant</h2><p>We serve breakfast, lunch and dinner, with Filipino food, seafood and cold drinks. The tables are on the sand, and the bar is under a thatched roof.</p><p>Come for coffee by the water, and stay for dinner as the sun goes down.</p><div class="btns"><a class="btn btn-line" href="restaurant.html">See the Restaurant</a></div></div>
+  <figure class="half-ph"><picture><source type="image/webp" srcset="assets/images/bar-day-720.webp 720w, assets/images/bar-day-1200.webp 1200w, assets/images/bar-day-1500.webp 1500w" sizes="(max-width:900px) 100vw, 50vw"><img src="assets/images/bar-day-1500.jpg" srcset="assets/images/bar-day-720.jpg 720w, assets/images/bar-day-1200.jpg 1200w, assets/images/bar-day-1500.jpg 1500w" sizes="(max-width:900px) 100vw, 50vw" width="1500" height="1000" alt="The thatched beach bar with wooden stools on the sand" loading="lazy" decoding="async"></picture></figure>
 </section>
-
-<section class="sec" data-tone="gold">
-  <div class="wrap resto">
-    <figure class="ph big rv"><picture><source type="image/webp" srcset="assets/images/bar-dusk-720.webp 720w, assets/images/bar-dusk-1200.webp 1200w, assets/images/bar-dusk-1500.webp 1500w" sizes="(max-width:767px) 100vw, 78vw"><img src="assets/images/bar-dusk-1500.jpg" srcset="assets/images/bar-dusk-720.jpg 720w, assets/images/bar-dusk-1200.jpg 1200w, assets/images/bar-dusk-1500.jpg 1500w" sizes="(max-width:767px) 100vw, 78vw" width="1500" height="1223" alt="The thatched beach bar at dusk, with stools on the sand and a pink sea" loading="lazy" decoding="async"></picture></figure>
-    <h2 class="rv">Dinner is a few steps from the sea.</h2>
-    <div class="txt rv"><p>Our restaurant serves Filipino food for breakfast, lunch and dinner. The tables are on the sand, and the bar is under a thatched roof.</p><div class="btns"><a class="btn btn-line" href="restaurant.html">See the Restaurant</a></div></div>
-    <figure class="ph small rv"><picture><source type="image/webp" srcset="assets/images/tables-aerial-720.webp 720w, assets/images/tables-aerial-1200.webp 1200w, assets/images/tables-aerial-1500.webp 1500w" sizes="(max-width:767px) 75vw, 32vw"><img src="assets/images/tables-aerial-1500.jpg" srcset="assets/images/tables-aerial-720.jpg 720w, assets/images/tables-aerial-1200.jpg 1200w, assets/images/tables-aerial-1500.jpg 1500w" sizes="(max-width:767px) 75vw, 32vw" width="1500" height="1050" alt="Red tables in a line along the beach, seen from above" loading="lazy" decoding="async"></picture></figure>
-  </div>
+<section class="half">
+  <div class="half-txt"><h2>Your days here</h2><p>Paddle along the shore, snorkel, or lie down for a massage in an open hut with white curtains. Boat tours to the islands are by inquiry.</p><p>Or do nothing at all, and wait for the sunset.</p><div class="btns"><a class="btn btn-line" href="experiences.html">See Experiences</a></div></div>
+  <figure class="half-ph"><picture><source type="image/webp" srcset="assets/images/massage-hut-night-720.webp 720w, assets/images/massage-hut-night-1200.webp 1200w, assets/images/massage-hut-night-1500.webp 1500w" sizes="(max-width:900px) 100vw, 50vw"><img src="assets/images/massage-hut-night-1500.jpg" srcset="assets/images/massage-hut-night-720.jpg 720w, assets/images/massage-hut-night-1200.jpg 1200w, assets/images/massage-hut-night-1500.jpg 1500w" sizes="(max-width:900px) 100vw, 50vw" width="1500" height="1247" alt="The curtained massage hut, lit warmly at sunset" loading="lazy" decoding="async"></picture></figure>
 </section>
-
-<section class="sky" data-tone="gold" aria-label="The sky from day to dusk">
-  <div class="sky-pin over">
-    <picture><source type="image/webp" srcset="assets/images/clear-water-720.webp 720w, assets/images/clear-water-1200.webp 1200w, assets/images/clear-water-2000.webp 2000w" sizes="100vw"><img src="assets/images/clear-water-2000.jpg" srcset="assets/images/clear-water-720.jpg 720w, assets/images/clear-water-1200.jpg 1200w, assets/images/clear-water-2000.jpg 2000w" sizes="100vw" width="2000" height="1500" alt="The beach in clear daylight, with palms and calm water" loading="lazy" decoding="async"></picture>
-    <picture><source type="image/webp" srcset="assets/images/evening-pools-720.webp 720w, assets/images/evening-pools-1200.webp 1200w, assets/images/evening-pools-2000.webp 2000w" sizes="100vw"><img src="assets/images/evening-pools-2000.jpg" srcset="assets/images/evening-pools-720.jpg 720w, assets/images/evening-pools-1200.jpg 1200w, assets/images/evening-pools-2000.jpg 2000w" sizes="100vw" width="2000" height="1429" alt="Soft pink clouds over the beach at the end of the day" loading="lazy" decoding="async"></picture>
-    <picture><source type="image/webp" srcset="assets/images/sunset-sky-720.webp 720w, assets/images/sunset-sky-1200.webp 1200w, assets/images/sunset-sky-2000.webp 2000w" sizes="100vw"><img src="assets/images/sunset-sky-2000.jpg" srcset="assets/images/sunset-sky-720.jpg 720w, assets/images/sunset-sky-1200.jpg 1200w, assets/images/sunset-sky-2000.jpg 2000w" sizes="100vw" width="2000" height="1473" alt="A gold and violet sunset over the sea and the islands" loading="lazy" decoding="async"></picture>
-    <div class="night"></div>
-    <div class="sky-lines"><p>First, the light turns soft.</p><p>Then the whole bay goes gold.</p><p>Nobody is in a hurry to leave.</p></div>
-  </div>
+<section class="half">
+  <div class="half-txt"><h2>Getting here</h2><p>First, reach Port Barton town. Then we bring you to the beach.</p><p>Free round-trip tuktuk transfer between Port Barton town and Sunset Colors for check-in and check-out. Please arrange your pick-up time with us before you arrive.</p><div class="btns"><a class="btn btn-line" href="getting-here.html">Plan Your Trip</a></div></div>
+  <figure class="half-ph"><picture><source type="image/webp" srcset="assets/images/garden-720.webp 720w, assets/images/garden-1200.webp 1200w, assets/images/garden-1600.webp 1600w" sizes="(max-width:900px) 100vw, 50vw"><img src="assets/images/garden-1600.jpg" srcset="assets/images/garden-720.jpg 720w, assets/images/garden-1200.jpg 1200w, assets/images/garden-1600.jpg 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="1895" alt="The garden with the sea behind the trees" loading="lazy" decoding="async"></picture></figure>
 </section>
-
-<section class="sec" data-tone="dusk">
-  <div class="wrap exp">
-    <h2 class="rv">Do a little. Or do nothing at all.</h2>
-    <div class="pics rv"><figure class="ph one"><picture><source type="image/webp" srcset="assets/images/massage-hut-night-720.webp 720w, assets/images/massage-hut-night-1200.webp 1200w, assets/images/massage-hut-night-1500.webp 1500w" sizes="(max-width:767px) 80vw, 40vw"><img src="assets/images/massage-hut-night-1500.jpg" srcset="assets/images/massage-hut-night-720.jpg 720w, assets/images/massage-hut-night-1200.jpg 1200w, assets/images/massage-hut-night-1500.jpg 1500w" sizes="(max-width:767px) 80vw, 40vw" width="1500" height="1247" alt="The curtained massage hut, lit warmly at sunset" loading="lazy" decoding="async"></picture></figure><figure class="ph two"><picture><source type="image/webp" srcset="assets/images/hammock-720.webp 720w, assets/images/hammock-900.webp 900w" sizes="(max-width:767px) 50vw, 22vw"><img src="assets/images/hammock-900.jpg" srcset="assets/images/hammock-720.jpg 720w, assets/images/hammock-900.jpg 900w" sizes="(max-width:767px) 50vw, 22vw" width="900" height="1416" alt="A hammock and two chairs facing the sea" loading="lazy" decoding="async"></picture></figure></div>
-    <ul class="rows rv"><li><h3>Kayaking</h3><p>Paddle along the shore when the sea is calm.</p></li><li><h3>Snorkeling and boat tours</h3><p>See the islands around Port Barton. Boat tours are by inquiry.</p></li><li><h3>Massage</h3><p>In an open hut with white curtains.</p></li><li><h3>Sunset on the beach</h3><p>Every evening, right in front of the cottages.</p></li><li><a class="link" href="experiences.html">See all experiences</a></li></ul>
-  </div>
-</section>
-
-<section class="arrive" data-tone="dusk">
-  <div class="media zoom"><picture><source type="image/webp" srcset="assets/images/cottage-front-720.webp 720w, assets/images/cottage-front-1200.webp 1200w, assets/images/cottage-front-1600.webp 1600w" sizes="100vw"><img src="assets/images/cottage-front-1600.jpg" srcset="assets/images/cottage-front-720.jpg 720w, assets/images/cottage-front-1200.jpg 1200w, assets/images/cottage-front-1600.jpg 1600w" sizes="100vw" width="1600" height="2039" alt="A thatched cottage in the garden, in front of tall coconut trees" loading="lazy" decoding="async" style="object-position:50% 60%"></picture></div>
-  <div class="panel rv"><h2>We bring you from town by tuktuk.</h2><p style="margin-top:1.4rem">Free round-trip tuktuk transfer between Port Barton town and Sunset Colors for check-in and check-out.</p><p class="soft">Please arrange your pick-up time with us before you arrive.</p><div class="btns"><a class="btn btn-line" href="getting-here.html">Plan Your Trip</a></div></div>
-</section>
-
-<section class="sec" data-tone="night">
-  <div class="wrap map-row">
-    <div class="rv"><h2>Find us on <span class="nb">Nao-Nao</span> Beach.</h2><p style="margin-top:1.4rem" class="soft">Tell us when you reach Port Barton town, and we will arrange your free tuktuk.</p><div class="btns"><a class="btn btn-line" data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4" target="_blank" rel="noopener">Get Directions<span class="vh"> (opens in a new tab)</span></a></div></div>
-    <div class="mapbox"><noscript><p style="padding:2rem"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4">Open the map in Google Maps</a></p></noscript></div>
-  </div>
-</section>
-
-<section class="lastlight over" data-tone="night">
-    <div class="media" aria-hidden="true">
-      <picture><source media="(max-width:767px) and (orientation:portrait)" type="image/webp" srcset="assets/images/poster-sunset-sea-phone.webp" width="720" height="1280"><source media="(max-width:767px) and (orientation:portrait)" srcset="assets/images/poster-sunset-sea-phone.jpg" width="720" height="1280"><source type="image/webp" srcset="assets/images/poster-sunset-sea.webp"><img src="assets/images/poster-sunset-sea.jpg" width="1920" height="1080" alt="" loading="lazy"></picture>
-      <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/sunset-sea.mp4" data-src-phone="assets/video/sunset-sea-phone.mp4"></video>
-    </div>
-    <button type="button" class="vid-btn" aria-label="Pause background video"><svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15l12-7.5z"/></svg></button>
-  <h2>Stay for the last light.</h2>
-</section>
-
-<section class="sec" data-tone="night" id="book" style="padding-top:2rem">
-  <div class="wrap">
-    <div class="split">
-      <div class="rv"><h2>Two simple ways to book.</h2><p class="lead" style="margin-top:1.4rem">Send your request straight to us, or book through Booking.com.</p></div>
-      <figure class="ph sq rv"><picture><source type="image/webp" srcset="assets/images/lantern-dinner-720.webp 720w, assets/images/lantern-dinner-1200.webp 1200w" sizes="(max-width:767px) 100vw, 42vw"><img src="assets/images/lantern-dinner-1200.jpg" srcset="assets/images/lantern-dinner-720.jpg 720w, assets/images/lantern-dinner-1200.jpg 1200w" sizes="(max-width:767px) 100vw, 42vw" width="1200" height="1600" alt="A candlelit table on the beach after dark, surrounded by paper lanterns" loading="lazy" decoding="async" style="object-position:50% 90%"></picture></figure>
-    </div>
-    <div class="two-ways">
-      <div class="way-direct"><h3>Book direct</h3><p style="margin-top:.8rem">Choose your dates and send us a request. We reply to confirm availability and payment.</p>
-        <form id="quick" action="book.html" method="get" class="fields">
-          <div class="f half"><label for="q-in">Check-in</label><input type="date" id="q-in" name="checkin"></div>
-          <div class="f half"><label for="q-out">Check-out</label><input type="date" id="q-out" name="checkout"></div>
-          <div class="f full"><button class="btn btn-main" type="submit">Book Direct</button></div>
-        </form></div>
-      <div class="way-other"><h3>Book on Booking.com</h3><p style="margin-top:.8rem" class="soft">See our rooms and dates on our Booking.com page. Your booking is made and confirmed there.</p><div class="btns"><a class="btn btn-line" data-link="bookingcom" href="https://www.booking.com/hotel/ph/sunset-colors.html" target="_blank" rel="noopener">View on Booking.com<span class="vh"> (opens in a new tab)</span></a></div></div>
-    </div>
-  </div>
-</section>
+</div>
+<section class="vid"><div class="wrap"><h2>See the beach</h2><video controls muted playsinline preload="none" width="848" height="478" poster="assets/images/poster-beach-walk.jpg" aria-label="A slow look along Nao-Nao Beach, from the sea to the beach bar"><source src="assets/video/beach-walk.mp4" type="video/mp4"></video></div></section>
+<section class="mapsec"><div class="wrap center"><h2>Find us on <span class="nb">Nao-Nao</span> Beach</h2><p>Tell us when you reach Port Barton town, and we will arrange your free tuktuk.</p><div class="btns"><a class="btn btn-line" data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4" target="_blank" rel="noopener">Get Directions<span class="vh"> (opens in a new tab)</span></a></div></div><div class="mapbox"><noscript><p style="padding:2rem"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4">Open the map in Google Maps</a></p></noscript></div></section>
 
 </main>
 <footer class="footer">
-  <div class="wrap">
-    <div class="foot">
-      <div><p class="name">Sunset Colors</p><p>Beachfront cottages and restaurant<br>Nao-Nao Beach, Port Barton<br>San Vicente, Palawan 5309</p></div>
-      <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="cottages.html">Cottages</a></li><li><a href="restaurant.html">Restaurant</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="getting-here.html">Getting Here</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="book.html">Book</a></li></ul></nav>
-      <ul>
-        <li><a data-wa="" href="https://api.whatsapp.com/send?phone=639683003651">WhatsApp +63 968 300 3651</a></li>
-        <li><a data-mail href="mailto:sunsetcolors2022@gmail.com">sunsetcolors2022@gmail.com</a></li>
-        <li><a data-link="facebook" href="https://www.facebook.com/SunsetColorsPortBarton/" target="_blank" rel="noopener">Facebook<span class="vh"> (opens in a new tab)</span></a></li>
-        <li><a data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4" target="_blank" rel="noopener">Get Directions<span class="vh"> (opens in a new tab)</span></a></li>
-      </ul>
-    </div>
-    <div class="foot-end"><span>Sunset Colors, Port Barton</span><a href="https://lendezstudio.com" target="_blank" rel="noopener">Designed by Lendez Studio</a></div>
+  <div class="wrap foot">
+    <p>Sunset Colors is a small group of beachfront cottages with a restaurant on the sand, at Nao-Nao Beach in Port Barton, Palawan.</p>
+    <nav aria-label="Rooms"><h2>Rooms</h2><ul><li><a href="cottages.html#beach">Beach Bungalow</a></li><li><a href="cottages.html#quad">Quadruple Room</a></li><li><a href="cottages.html#superior">Superior Bungalow</a></li></ul></nav>
+    <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="restaurant.html">Restaurant</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="getting-here.html">Getting Here</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="book.html">Book Direct</a></li></ul></nav>
+    <div><h2>Contact</h2><address>Nao-Nao Beach, Port Barton<br>San Vicente, Palawan 5309</address><ul>
+      <li><a data-wa="" href="https://api.whatsapp.com/send?phone=639683003651">WhatsApp +63 968 300 3651</a></li>
+      <li><a data-mail href="mailto:sunsetcolors2022@gmail.com">sunsetcolors2022@gmail.com</a></li>
+      <li><a data-link="facebook" href="https://www.facebook.com/SunsetColorsPortBarton/" target="_blank" rel="noopener">Facebook<span class="vh"> (opens in a new tab)</span></a></li>
+      <li><a data-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset%20Colors%20Frontbeach%20cottages%20and%20Resto&amp;destination_place_id=ChIJbY615vjatTMR2r96blUmbh4" target="_blank" rel="noopener">Get Directions<span class="vh"> (opens in a new tab)</span></a></li></ul></div>
   </div>
+  <div class="wrap foot-end"><span>Sunset Colors, Port Barton</span><a href="https://lendezstudio.com" target="_blank" rel="noopener">Designed by Lendez Studio</a></div>
 </footer>
 <div class="dock"><a class="btn btn-main" href="book.html">Book Direct</a><a class="btn btn-line" data-wa="Hello Sunset Colors, I have a question about staying with you." href="https://api.whatsapp.com/send?phone=639683003651">WhatsApp</a></div>
-<script src="js/site-config.js" defer></script>
-<script src="js/booking.js" defer></script>
-<script src="js/site.js" defer></script>
+<script src="js/site-config.js?v=2" defer></script>
+<script src="js/booking.js?v=2" defer></script>
+<script src="js/site.js?v=2" defer></script>
 </body>
 </html>

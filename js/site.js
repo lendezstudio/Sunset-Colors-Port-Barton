@@ -32,7 +32,7 @@
   matchMedia("(min-width:1241px)").addEventListener("change", () => setMenu(false));
 
   /* Short silent clips: load near the screen, play only while in view */
-  const net = navigator.connection || {}, slow = net.saveData || /(^|-)[23]g$/.test(net.effectiveType || "");
+  const net = navigator.connection || {}, slow = net.saveData || /2g$/.test(net.effectiveType || "");
   $$(".clip").forEach(box => {
     const v = box.querySelector("video"), b = box.querySelector(".vid-btn");
     let wanted = !(calm || slow), visible = false;
